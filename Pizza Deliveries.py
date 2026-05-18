@@ -1,26 +1,35 @@
 print("Welcome to Python Pizza Deliveries!")
-size = input("What size pizza do you want? S, M or L: ").upper()
-pepperoni = input("Do you want pepperoni on your pizza? Y or N: ").upper()
-extra_cheese = input("Do you want extra cheese? Y or N: ").upper()
-
+size = input("What size pizza do you want? Small, Medium or Large: ").lower()
 Bill = 0
-if size == "S":
+if size == "small":
     Bill = 15
-elif size == "M":
+    print("That's 15$")
+elif size == "medium":
     Bill = 20
-elif size == "L":
+    print("That's 20$")
+elif size == "large":
     Bill = 25
+    print("That's 25$")
 else:
-    print("Invalid input. Please enter either 'S' , 'M' or 'L'.")
-
-if pepperoni == "Y" and size == "S":
+    print("Invalid input. Please enter either 'Small' , 'Medium' or 'Large'.")
+    
+pepperoni = input("Do you want pepperoni on your pizza? Yes or No: ").lower()
+if pepperoni == "yes" and size == "small":
     Bill += 2
-if pepperoni == "Y" and size == "M":
+    print("That's 2$")
+if pepperoni == "yes" and size == "medium":
     Bill += 3
-if pepperoni == "Y" and size == "L":
+    print("That's 3$")
+if pepperoni == "yes" and size == "large":
     Bill += 3
+    print("That's 3$")
+    
+extra_cheese = input("Do you want extra cheese? Yes or No: ").lower()
 
-if extra_cheese == "Y":
+if extra_cheese == "yes":
     Bill += 1
+    print("That's 1$")
+    
 
 print(f"Your final bill is: ${Bill}.")
+print("Thank you for choosing Python Pizza Deliveries!")
